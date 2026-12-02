@@ -1,0 +1,12 @@
+{
+  "item.orbitalweapons.orbital_radio": "Orbital Radio",
+  "gui.orbitalweapons.title": "Orbital Strike Control",
+  "gui.orbitalweapons.weapon": "Weapon: %s",
+  "gui.orbitalweapons.fire": "FIRE",
+  "weapon.orbitalweapons.nuclear": "Nuclear Bomb",
+  "weapon.orbitalweapons.laser": "Galactic Laser",
+  "weapon.orbitalweapons.meteor": "Meteor Shower",
+  "weapon.orbitalweapons.storm": "Storm Satellite",
+  "weapon.orbitalweapons.black_hole": "Black Hole",
+  "weapon.orbitalweapons.cryo": "Cryo Satellite"
+}

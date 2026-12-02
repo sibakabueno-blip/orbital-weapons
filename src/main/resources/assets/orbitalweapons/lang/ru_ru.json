@@ -1,0 +1,12 @@
+{
+  "item.orbitalweapons.orbital_radio": "Орбитальная рация",
+  "gui.orbitalweapons.title": "Управление орбитальным ударом",
+  "gui.orbitalweapons.weapon": "Оружие: %s",
+  "gui.orbitalweapons.fire": "УДАР",
+  "weapon.orbitalweapons.nuclear": "Ядерная бомба",
+  "weapon.orbitalweapons.laser": "Галактический лазер",
+  "weapon.orbitalweapons.meteor": "Метеоритный дождь",
+  "weapon.orbitalweapons.storm": "Грозовой спутник",
+  "weapon.orbitalweapons.black_hole": "Чёрная дыра",
+  "weapon.orbitalweapons.cryo": "Криоспутник"
+}
