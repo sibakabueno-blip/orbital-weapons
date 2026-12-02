@@ -1,32 +1,20 @@
 {
   "schemaVersion": 1,
   "id": "orbitalweapons",
-  "version": "${version}",
+  "version": "1.0.0",
   "name": "Orbital Weapons",
   "description": "Orbital weapons mod for Minecraft 1.21.4 (Fabric)",
-  "authors": [
-    "Example Author"
-  ],
-  "contact": {
-    "homepage": "https://example.com",
-    "sources": "https://github.com/example/orbital-weapons"
-  },
+  "authors": ["Example Author"],
   "license": "MIT",
   "icon": "assets/orbitalweapons/textures/item/orbital_radio.png",
   "environment": "*",
   "entrypoints": {
-    "main": [
-      "com.example.orbital.OrbitalMod"
-    ],
-    "client": [
-      "com.example.orbital.ClientMod"
-    ]
+    "main": ["com.example.orbital.OrbitalMod"],
+    "client": ["com.example.orbital.ClientMod"]
   },
-  "mixins": [
-  ],
   "depends": {
-    "fabricloader": ">=${loader_version}",
-    "minecraft": "~${minecraft_version}",
+    "fabricloader": ">=0.16.9",
+    "minecraft": "~1.21.4",
     "java": ">=21",
     "fabric-api": "*"
   }
