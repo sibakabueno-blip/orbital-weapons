@@ -1,25 +1,47 @@
 package com.example.orbital;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.network.PacketByteBuf;
+import net.minecraft.network.codec.PacketCodec;
+import net.minecraft.network.packet.CustomPayload;
+import net.minecraft.util.Identifier;
 
-public record FirePacket(BlockPos pos, String weaponName) implements CustomPacketPayload {
-    public static final CustomPacketPayload.Type<FirePacket> TYPE =
-            new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath("orbitalweapons", "fire"));
+public record FirePacket(
+    String weaponName,
+    double x,
+    double y,
+    double z,
+    boolean cutscenesEnabled,
+    boolean showToAll,
+    String duration,
+    String cameraMode
+) implements CustomPayload {
+    public static final Id<FirePacket> ID = new Id<>(Identifier.of(OrbitalMod.MOD_ID, "fire_strike"));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, FirePacket> STREAM_CODEC = StreamCodec.composite(
-            BlockPos.STREAM_CODEC,
-            FirePacket::pos,
-            net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8,
-            FirePacket::weaponName,
-            FirePacket::new
+    public static final PacketCodec<PacketByteBuf, FirePacket> CODEC = PacketCodec.of(
+        (value, buf) -> {
+            buf.writeString(value.weaponName());
+            buf.writeDouble(value.x());
+            buf.writeDouble(value.y());
+            buf.writeDouble(value.z());
+            buf.writeBoolean(value.cutscenesEnabled());
+            buf.writeBoolean(value.showToAll());
+            buf.writeString(value.duration());
+            buf.writeString(value.cameraMode());
+        },
+        buf -> new FirePacket(
+            buf.readString(),
+            buf.readDouble(),
+            buf.readDouble(),
+            buf.readDouble(),
+            buf.readBoolean(),
+            buf.readBoolean(),
+            buf.readString(),
+            buf.readString()
+        )
     );
 
     @Override
-    public Type<? extends CustomPacketPayload> type() {
-        return TYPE;
+    public Id<? extends CustomPayload> getId() {
+        return ID;
     }
 }

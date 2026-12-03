@@ -1,9 +1,9 @@
 package com.example.orbital;
 
-import net.minecraft.client.Minecraft;
+import net.minecraft.client.MinecraftClient;
 
 public class ClientHooks {
-    public static void openOrbitalScreen() {
-        Minecraft.getInstance().setScreen(new OrbitalScreen());
+    public static void openScreen() {
+        MinecraftClient.getInstance().setScreen(new OrbitalScreen());
     }
 }

@@ -1,26 +1,27 @@
 package com.example.orbital;
 
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.sound.SoundCategory;
+import net.minecraft.sound.SoundEvents;
+import net.minecraft.util.ActionResult;
+import net.minecraft.util.Hand;
+import net.minecraft.world.World;
 
 public class RadioItem extends Item {
-    public RadioItem(Properties properties) {
-        super(properties);
+    public RadioItem(Settings settings) {
+        super(settings);
     }
 
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        ItemStack stack = player.getItemInHand(hand);
-        if (player.getCooldowns().isOnCooldown(stack)) {
-            return InteractionResult.FAIL;
+    public ActionResult use(World world, PlayerEntity user, Hand hand) {
+        if (world.isClient) {
+            ClientHooks.openScreen();
+        } else if (user instanceof ServerPlayerEntity serverPlayer) {
+            world.playSound(null, serverPlayer.getBlockPos(), SoundEvents.BLOCK_BEACON_ACTIVATE, SoundCategory.PLAYERS, 0.5f, 1.8f);
         }
-        if (level.isClientSide()) {
-            ClientHooks.openOrbitalScreen();
-        }
-        return InteractionResult.SUCCESS;
+        return ActionResult.SUCCESS;
     }
 }

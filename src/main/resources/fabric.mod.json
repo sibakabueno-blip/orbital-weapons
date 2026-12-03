@@ -1,19 +1,29 @@
 {
   "schemaVersion": 1,
   "id": "orbitalweapons",
-  "version": "1.0.0",
+  "version": "${version}",
   "name": "Orbital Weapons",
-  "description": "Orbital weapons mod for Minecraft 1.21.4 (Fabric)",
-  "authors": ["Example Author"],
+  "description": "Devastating sci-fi orbital strikes with unique cinematic cutscenes, camera modes, and multiplayer synchronization.",
+  "authors": [
+    "OrbitalWeapons"
+  ],
+  "contact": {},
   "license": "MIT",
   "icon": "assets/orbitalweapons/textures/item/orbital_radio.png",
   "environment": "*",
   "entrypoints": {
-    "main": ["com.example.orbital.OrbitalMod"],
-    "client": ["com.example.orbital.ClientMod"]
+    "main": [
+      "com.example.orbital.OrbitalMod"
+    ],
+    "client": [
+      "com.example.orbital.ClientMod"
+    ]
   },
+  "mixins": [
+    "orbitalweapons.mixins.json"
+  ],
   "depends": {
-    "fabricloader": ">=0.16.9",
+    "fabricloader": ">=0.16.0",
     "minecraft": "~1.21.4",
     "java": ">=21",
     "fabric-api": "*"

@@ -1,3 +1,7 @@
-# Orbital Weapons (Fabric 1.21.4)
+# Orbital Weapons (Minecraft 1.21.4 Fabric)
 
-An orbital strike mod for Minecraft 1.21.4 using Fabric Loom and Fabric API.
+Масштабный мод на орбитальное оружие для Minecraft 1.21.4 (Fabric, Java 21):
+- 6 уникальных орбитальных ударов: `NUKE`, `LASER`, `METEORS`, `LIGHTNING`, `BLACKHOLE`, `CRYO`
+- Уникальная кинематографическая катсцена для каждой атаки
+- Настройки прямо в терминале орбитальной рации с автосохранением в `config/orbitalweapons.json`
+- Полная поддержка мультиплеера (показ катсцен себе или всем игрокам, пропуск на `SPACE`)

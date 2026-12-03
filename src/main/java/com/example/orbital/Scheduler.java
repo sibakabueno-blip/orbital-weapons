@@ -1,50 +1,52 @@
 package com.example.orbital;
 
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.MinecraftServer;
+
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
-import java.util.concurrent.ConcurrentLinkedQueue;
 
 public class Scheduler {
-    private static final ConcurrentLinkedQueue<Task> PENDING_TASKS = new ConcurrentLinkedQueue<>();
-    private static final List<Task> ACTIVE_TASKS = new ArrayList<>();
+    private static final List<Task> tasks = new ArrayList<>();
 
-    public static void schedule(int delayTicks, Runnable action) {
-        if (action != null) {
-            PENDING_TASKS.add(new Task(Math.max(1, delayTicks), action));
+    public static void runLater(MinecraftServer server, int ticks, Runnable action) {
+        if (ticks <= 0) {
+            action.run();
+            return;
+        }
+        synchronized (tasks) {
+            tasks.add(new Task(ticks, action));
         }
     }
 
-    public static void serverTick(ServerLevel level) {
-        Task incoming;
-        while ((incoming = PENDING_TASKS.poll()) != null) {
-            ACTIVE_TASKS.add(incoming);
-        }
-
-        if (ACTIVE_TASKS.isEmpty()) {
-            return;
-        }
-
-        ACTIVE_TASKS.removeIf(task -> {
-            task.ticksLeft--;
-            if (task.ticksLeft <= 0) {
-                try {
-                    task.action.run();
-                } catch (Exception e) {
-                    e.printStackTrace();
+    public static void tick(MinecraftServer server) {
+        List<Runnable> toRun = new ArrayList<>();
+        synchronized (tasks) {
+            Iterator<Task> iterator = tasks.iterator();
+            while (iterator.hasNext()) {
+                Task task = iterator.next();
+                task.ticks--;
+                if (task.ticks <= 0) {
+                    toRun.add(task.action);
+                    iterator.remove();
                 }
-                return true;
             }
-            return false;
-        });
+        }
+        for (Runnable action : toRun) {
+            try {
+                action.run();
+            } catch (Exception e) {
+                OrbitalMod.LOGGER.error("Error executing scheduled orbital task", e);
+            }
+        }
     }
 
     private static class Task {
-        int ticksLeft;
+        int ticks;
         final Runnable action;
 
-        Task(int ticksLeft, Runnable action) {
-            this.ticksLeft = ticksLeft;
+        Task(int ticks, Runnable action) {
+            this.ticks = ticks;
             this.action = action;
         }
     }
